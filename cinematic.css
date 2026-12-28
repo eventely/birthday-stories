@@ -1,29 +1,257 @@
 /* Cinematic layers. Animations use transform/opacity to remain GPU-friendly. */
-#cinemaLayer{position:fixed;z-index:100;inset:0;pointer-events:none;opacity:0;display:grid;place-items:center;background:radial-gradient(circle at center,#f3d5ae 0%,#bc8e80 22%,#1d233c 65%,#0b1020 100%);clip-path:circle(0% at 50% 50%);transition:clip-path .45s cubic-bezier(.7,0,.2,1),opacity .45s}
-#cinemaLayer.cinema-show{opacity:1;clip-path:circle(150% at 50% 50%)}.cinema-orbit{font-size:clamp(80px,16vw,180px);color:#fff2d4;text-shadow:0 0 50px #ffe3b5;animation:orbitPulse 2s infinite alternate}
-#petalField{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden}.petal{position:absolute;top:-10vh;left:var(--x);width:var(--size);height:calc(var(--size)*.65);background:linear-gradient(120deg,#fff0e9,#e9a9b7);border-radius:80% 10% 80% 15%;opacity:0;animation:petalFall var(--time) linear forwards;filter:drop-shadow(0 4px 4px #0002)}
-body[data-chapter=welcome] #welcome{background:linear-gradient(180deg,#101629b8,#101629dd),url('assets/enchanted-garden.png') center/cover;color:#fff5e9}
-body[data-chapter=welcome] #welcome>p:not(.eyebrow){color:#f4e4df}
-body[data-chapter=cards] #cards{background:radial-gradient(ellipse at 50% 30%,var(--surface),var(--bg) 75%)}
-body[data-chapter=gallery] #gallery{background:linear-gradient(180deg,#101629bb,#101629ed),url('assets/enchanted-garden.png') center/cover;color:#fff5e9}
-body[data-chapter=gallery] #gallery .section-head>p:last-child{color:#e9d5cf}
-body[data-chapter=stars] #stars{background:radial-gradient(ellipse at 50% 90%,#344876,#080d21 75%)}
-body[data-chapter=stars] .star-sky{background:radial-gradient(ellipse at 50% 90%,#64749d33,transparent 70%)}
-body[data-chapter=letter] #letter{background:linear-gradient(180deg,#101629bb,#101629ee),url('assets/botanical-night.png') center/cover;color:#fff5e9}
-body[data-chapter=letter] #letter .footer-quote{color:#eee0d5}
-body[data-chapter=home] .hero-art{animation:slowZoom 18s ease-in-out infinite alternate}
-body[data-chapter=home] .envelope.open{animation:envelopeGlow 1.5s ease-out forwards}
-body[data-chapter=home] .envelope.open:after{content:'';position:absolute;inset:-65px;border-radius:50%;background:radial-gradient(circle,#ffe6b9aa,transparent 65%);z-index:-1;animation:lightBurst 1.5s ease-out forwards}
-body[data-chapter=cards] .wish-card{position:relative;overflow:hidden;transform-style:preserve-3d;animation:cardArrive .65s both}
-body[data-chapter=cards] .wish-card:nth-child(2){animation-delay:.08s}body[data-chapter=cards] .wish-card:nth-child(3){animation-delay:.16s}body[data-chapter=cards] .wish-card:nth-child(4){animation-delay:.24s}body[data-chapter=cards] .wish-card:nth-child(5){animation-delay:.32s}body[data-chapter=cards] .wish-card:nth-child(6){animation-delay:.4s}
-body[data-chapter=cards] .wish-card:before{content:'';position:absolute;inset:-100%;background:linear-gradient(115deg,transparent 44%,#ffffff20 50%,transparent 56%);transform:translateX(-45%);transition:transform .7s}
-body[data-chapter=cards] .wish-card:hover:before{transform:translateX(45%)}
-dialog[open]{animation:letterUnfold .55s cubic-bezier(.2,.8,.2,1) both}
-body[data-chapter=gallery] .photo{animation:photoArrive .7s both}body[data-chapter=gallery] .photo:nth-child(2){animation-delay:.13s}body[data-chapter=gallery] .photo:nth-child(3){animation-delay:.26s}
-body[data-chapter=cake] .cake-visual{animation:rise .9s both;filter:drop-shadow(0 15px 35px #0003)}
-body[data-chapter=letter] .final-message{animation:letterUnfold 1s cubic-bezier(.2,.8,.2,1) both}
-body[data-motion=balanced] #cinemaLayer{transition-duration:.25s}body[data-motion=calm] #cinemaLayer{transition:none}body[data-motion=calm] .hero-art,body[data-motion=calm] .wish-card,body[data-motion=calm] .photo,body[data-motion=calm] .cake-visual{animation:none!important}
-@keyframes orbitPulse{to{transform:rotate(30deg) scale(1.2);opacity:.6}}@keyframes petalFall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}10%{opacity:.85}85%{opacity:.75}100%{transform:translate3d(var(--drift),115vh,0) rotate(720deg);opacity:0}}@keyframes slowZoom{to{transform:scale(1.09)}}@keyframes envelopeGlow{50%{box-shadow:0 0 75px #ffe6b9aa,0 25px 70px #0007}100%{box-shadow:0 0 25px #ffe6b955}}@keyframes lightBurst{from{opacity:0;transform:scale(.2)}50%{opacity:1}to{opacity:0;transform:scale(2)}}@keyframes cardArrive{from{opacity:0;transform:perspective(800px) rotateY(-20deg) translateY(30px)}to{opacity:1;transform:none}}@keyframes photoArrive{from{opacity:0;transform:translateY(45px) rotate(-9deg) scale(.9)}to{opacity:1;transform:rotate(var(--rotation,0deg))}}@keyframes letterUnfold{from{opacity:0;transform:perspective(800px) rotateX(-18deg) translateY(30px) scale(.92)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#cinemaLayer,.petal,.hero-art,.wish-card,.photo,.cake-visual,dialog[open]{animation:none!important;transition:none!important}#petalField{display:none}}
+#cinemaLayer {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #f3d5ae 0%, #bc8e80 22%, #1d233c 65%, #0b1020 100%);
+  clip-path: circle(0% at 50% 50%);
+  transition:
+    clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.45s;
+}
+#cinemaLayer.cinema-show {
+  opacity: 1;
+  clip-path: circle(150% at 50% 50%);
+}
+.cinema-orbit {
+  font-size: clamp(80px, 16vw, 180px);
+  color: #fff2d4;
+  text-shadow: 0 0 50px #ffe3b5;
+  animation: orbitPulse 2s infinite alternate;
+}
+#petalField {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -10vh;
+  left: var(--x);
+  width: var(--size);
+  height: calc(var(--size) * 0.65);
+  background: linear-gradient(120deg, #fff0e9, #e9a9b7);
+  border-radius: 80% 10% 80% 15%;
+  opacity: 0;
+  animation: petalFall var(--time) linear forwards;
+  filter: drop-shadow(0 4px 4px #0002);
+}
+body[data-chapter='welcome'] #welcome {
+  background:
+    linear-gradient(180deg, #101629b8, #101629dd),
+    url('assets/enchanted-garden.png') center/cover;
+  color: #fff5e9;
+}
+body[data-chapter='welcome'] #welcome > p:not(.eyebrow) {
+  color: #f4e4df;
+}
+body[data-chapter='cards'] #cards {
+  background: radial-gradient(ellipse at 50% 30%, var(--surface), var(--bg) 75%);
+}
+body[data-chapter='gallery'] #gallery {
+  background:
+    linear-gradient(180deg, #101629bb, #101629ed),
+    url('assets/enchanted-garden.png') center/cover;
+  color: #fff5e9;
+}
+body[data-chapter='gallery'] #gallery .section-head > p:last-child {
+  color: #e9d5cf;
+}
+body[data-chapter='stars'] #stars {
+  background: radial-gradient(ellipse at 50% 90%, #344876, #080d21 75%);
+}
+body[data-chapter='stars'] .star-sky {
+  background: radial-gradient(ellipse at 50% 90%, #64749d33, transparent 70%);
+}
+body[data-chapter='letter'] #letter {
+  background:
+    linear-gradient(180deg, #101629bb, #101629ee),
+    url('assets/botanical-night.png') center/cover;
+  color: #fff5e9;
+}
+body[data-chapter='letter'] #letter .footer-quote {
+  color: #eee0d5;
+}
+body[data-chapter='home'] .hero-art {
+  animation: slowZoom 18s ease-in-out infinite alternate;
+}
+body[data-chapter='home'] .envelope.open {
+  animation: envelopeGlow 1.5s ease-out forwards;
+}
+body[data-chapter='home'] .envelope.open:after {
+  content: '';
+  position: absolute;
+  inset: -65px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe6b9aa, transparent 65%);
+  z-index: -1;
+  animation: lightBurst 1.5s ease-out forwards;
+}
+body[data-chapter='cards'] .wish-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: cardArrive 0.65s both;
+}
+body[data-chapter='cards'] .wish-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+body[data-chapter='cards'] .wish-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+body[data-chapter='cards'] .wish-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+body[data-chapter='cards'] .wish-card:nth-child(5) {
+  animation-delay: 0.32s;
+}
+body[data-chapter='cards'] .wish-card:nth-child(6) {
+  animation-delay: 0.4s;
+}
+body[data-chapter='cards'] .wish-card:before {
+  content: '';
+  position: absolute;
+  inset: -100%;
+  background: linear-gradient(115deg, transparent 44%, #ffffff20 50%, transparent 56%);
+  transform: translateX(-45%);
+  transition: transform 0.7s;
+}
+body[data-chapter='cards'] .wish-card:hover:before {
+  transform: translateX(45%);
+}
+dialog[open] {
+  animation: letterUnfold 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+body[data-chapter='gallery'] .photo {
+  animation: photoArrive 0.7s both;
+}
+body[data-chapter='gallery'] .photo:nth-child(2) {
+  animation-delay: 0.13s;
+}
+body[data-chapter='gallery'] .photo:nth-child(3) {
+  animation-delay: 0.26s;
+}
+body[data-chapter='cake'] .cake-visual {
+  animation: rise 0.9s both;
+  filter: drop-shadow(0 15px 35px #0003);
+}
+body[data-chapter='letter'] .final-message {
+  animation: letterUnfold 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+body[data-motion='balanced'] #cinemaLayer {
+  transition-duration: 0.25s;
+}
+body[data-motion='calm'] #cinemaLayer {
+  transition: none;
+}
+body[data-motion='calm'] .hero-art,
+body[data-motion='calm'] .wish-card,
+body[data-motion='calm'] .photo,
+body[data-motion='calm'] .cake-visual {
+  animation: none !important;
+}
+@keyframes orbitPulse {
+  to {
+    transform: rotate(30deg) scale(1.2);
+    opacity: 0.6;
+  }
+}
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--drift), 115vh, 0) rotate(720deg);
+    opacity: 0;
+  }
+}
+@keyframes slowZoom {
+  to {
+    transform: scale(1.09);
+  }
+}
+@keyframes envelopeGlow {
+  50% {
+    box-shadow:
+      0 0 75px #ffe6b9aa,
+      0 25px 70px #0007;
+  }
+  100% {
+    box-shadow: 0 0 25px #ffe6b955;
+  }
+}
+@keyframes lightBurst {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@keyframes cardArrive {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateY(-20deg) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes photoArrive {
+  from {
+    opacity: 0;
+    transform: translateY(45px) rotate(-9deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--rotation, 0deg));
+  }
+}
+@keyframes letterUnfold {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-18deg) translateY(30px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cinemaLayer,
+  .petal,
+  .hero-art,
+  .wish-card,
+  .photo,
+  .cake-visual,
+  dialog[open] {
+    animation: none !important;
+    transition: none !important;
+  }
+  #petalField {
+    display: none;
+  }
+}
 /* Guided mode has no trailing document footer or free-scrolling chapter list. */
-body>footer{display:none}
+body > footer {
+  display: none;
+}
