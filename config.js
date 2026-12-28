@@ -20,8 +20,6 @@ window.BIRTHDAY_CONFIG = {
   wishes: [
   "May this year surprise you in the most beautiful ways.",
   "May your heart always find a reason to smile.",
-  "May happiness find you even on ordinary days.",
-  "May your life be filled with moments worth remembering.",
   "May every new beginning bring something wonderful.",
   "May your dreams grow bigger than your fears.",
   "May your days be gentle and your nights peaceful.",
@@ -32,9 +30,7 @@ window.BIRTHDAY_CONFIG = {
   "May Allah bless every step of your journey.",
   "May your heart remain content with Allah's blessings.",
   "May Allah grant you ease in everything you face.",
-  "May your prayers be answered in the best possible way.",
   "May Allah protect your happiness and peace.",
-  "May your life overflow with barakah and goodness.",
   "May Allah guide you toward what is best for you.",
   "May your faith grow stronger with every passing year.",
   "May Allah bless you with good health and a peaceful heart.",
@@ -70,22 +66,18 @@ window.BIRTHDAY_CONFIG = {
   "May your worries become smaller and your hopes greater.",
   "May you always have something wonderful to look forward to.",
   "May you discover happiness in places you never expected.",
-  "May your story be filled with beautiful chapters.",
-  "May this birthday mark the beginning of something extraordinary."
+  "May your story be filled with beautiful chapters."
 ],
   starCount: 600, // decorative sky stars; recommended 200-900
   stars: [
   // 🌙 Islamic Blessings
   "May Allah illuminate your path with His guidance.",
-  "May Allah grant you peace that settles deep within your heart.",
   "May every step you take bring you closer to goodness.",
   "May Allah fill your life with endless barakah.",
   "May your duas be answered in ways more beautiful than you imagined.",
-  "May Allah protect you from difficulties you cannot foresee.",
   "May your heart always find comfort in Allah's mercy.",
   "May Allah bless your time, health, and relationships.",
   "May your faith remain your strength through every season.",
-  "May Allah open doors of goodness you never expected.",
   "May your days be blessed with ease and contentment.",
   "May Allah grant you beneficial knowledge and wisdom.",
   "May Allah surround you with sincere and caring people.",
@@ -126,7 +118,6 @@ window.BIRTHDAY_CONFIG = {
   "May laughter become a familiar sound in your life.",
   "May your heart feel lighter with every passing day.",
   "May you always find beauty in simple things.",
-  "May peaceful moments become part of your everyday life.",
   "May your worries slowly turn into lessons.",
   "May you find comfort in knowing how far you have come.",
   "May your smile remain as genuine as your heart.",
@@ -156,10 +147,8 @@ window.BIRTHDAY_CONFIG = {
   // 💫 A Little Magic
   "Somewhere among these stars is a wish made just for you.",
   "May tonight remind you how beautiful life can be.",
-  "May this birthday become a memory you treasure.",
   "May your story unfold in ways that make you smile.",
   "May you always have reasons to look toward tomorrow.",
-  "May this year bring more beautiful surprises than you can count.",
   "May your heart stay hopeful through every new chapter.",
   "May the coming days hold more joy than you expect.",
   "May you always remember that your presence matters.",
@@ -167,7 +156,17 @@ window.BIRTHDAY_CONFIG = {
 ],
   photos: [
     // Add images to assets/ and replace these examples:
-    // { src: 'assets/photo1.jpg', caption: 'A favorite memory' },
-    // { src: 'assets/photo2.jpg', caption: 'A day worth remembering' }
+    { src: 'assets/IMG_0264.jpeg', caption: 'May happiness find you even on ordinary days' },
+    { src: 'assets/IMG_0265.jpeg', caption: 'May your life be filled with moments worth remembering' },
+    { src: 'assets/IMG_0266.jpeg', caption: 'May this birthday become a memory you treasure' },
+    { src: 'assets/IMG_0267.jpeg', caption: 'May this year bring more beautiful surprises than you can count' },
+    { src: 'assets/IMG_0268.jpeg', caption: 'May Allah grant you peace that settles deep within your heart' },
+    { src: 'assets/IMG_0269.jpeg', caption: 'May this birthday mark the beginning of something extraordinary' },
+    { src: 'assets/IMG_0270.jpeg', caption: 'May peaceful moments become part of your everyday life' },
+    { src: 'assets/IMG_0273.jpeg', caption: 'May Allah open doors of goodness you never expected' },
+    { src: 'assets/IMG_0272.jpeg', caption: 'May Allah protect you from difficulties you cannot foresee' },
+    { src: 'assets/IMG_0274.jpeg', caption: 'May your prayers be answered in the best possible way' },
+    { src: 'assets/IMG_0275.jpeg', caption: 'May your life overflow with barakah and goodness' },
+    { src: 'assets/IMG_0276.jpeg', caption: 'May Allah grant you good health, ease after hardship, beneficial knowledge, and a heart content with His blessings. Ameen' }
   ]
 };
