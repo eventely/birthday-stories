@@ -68,7 +68,7 @@ window.BIRTHDAY_CONFIG = {
   "May you discover happiness in places you never expected.",
   "May your story be filled with beautiful chapters."
 ],
-  starCount: 600, // decorative sky stars; recommended 200-900
+  starCount: 300, // decorative sky stars; recommended 200-900
   stars: [
   // 🌙 Islamic Blessings
   "May Allah illuminate your path with His guidance.",
@@ -167,6 +167,6 @@ window.BIRTHDAY_CONFIG = {
     { src: 'assets/IMG_0272.jpeg', caption: 'May Allah protect you from difficulties you cannot foresee' },
     { src: 'assets/IMG_0274.jpeg', caption: 'May your prayers be answered in the best possible way' },
     { src: 'assets/IMG_0275.jpeg', caption: 'May your life overflow with barakah and goodness' },
-    { src: 'assets/IMG_0276.jpeg', caption: 'May Allah grant you good health, ease after hardship, beneficial knowledge, and a heart content with His blessings. Ameen' }
+    { src: 'assets/IMG_0276.jpeg', caption: 'May the coming days hold more joy than you expect' }
   ]
 };
