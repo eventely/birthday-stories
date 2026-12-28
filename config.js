@@ -68,7 +68,7 @@ window.BIRTHDAY_CONFIG = {
   "May you discover happiness in places you never expected.",
   "May your story be filled with beautiful chapters."
 ],
-  starCount: 300, // decorative sky stars; recommended 200-900
+  starCount: 100, // decorative sky stars; recommended 200-900
   stars: [
   // 🌙 Islamic Blessings
   "May Allah illuminate your path with His guidance.",
