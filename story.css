@@ -1,3 +1,209 @@
 /* Guided, interaction-driven story mode: one immersive chapter at a time. */
-html{scroll-behavior:auto}body{overflow-x:hidden}main>.scene{display:none!important;min-height:100svh}main>.scene.story-active{display:flex!important;flex-direction:column;align-items:center;justify-content:center;animation:chapterIn .75s cubic-bezier(.2,.8,.2,1) both}main>.scene.hero.story-active{display:grid!important}main>.scene.section-intro.story-active{display:flex!important}main>.scene .section-head{flex-shrink:0}main>.scene.story-active.section{padding-top:125px;padding-bottom:85px}main>.scene.story-active.section-intro{padding-top:130px;padding-bottom:90px}main>.scene.story-active #cardGrid{width:100%}.story-progress{position:fixed;z-index:30;left:0;top:0;width:100%;height:3px;background:#ffffff16}.story-progress>div{height:100%;width:0;background:var(--accent);transition:width .6s ease}.chapter-badge{position:fixed;z-index:29;bottom:20px;left:22px;color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase;pointer-events:none}.story-next{display:flex;align-items:center;justify-content:center;gap:15px;border:1px solid var(--accent);color:var(--ink);background:var(--surface);padding:15px 24px;border-radius:60px;min-width:200px;margin:38px auto 10px;transition:transform .3s,background .3s,opacity .3s}.story-next:hover:not(:disabled){transform:translateY(-4px);background:var(--accent);color:var(--bg)}.story-next:disabled{opacity:.38;cursor:not-allowed}.story-prompt{color:var(--accent);font-size:12px;line-height:1.7;margin:18px auto 0;max-width:360px;text-align:center}.story-back{position:fixed;z-index:29;bottom:17px;right:22px;border:1px solid var(--line);border-radius:30px;background:var(--surface);color:var(--ink);padding:9px 15px;font-size:11px}.story-back[hidden]{display:none!important}.story-active .card-grid{max-width:1050px}.story-active .wish-card{min-height:200px}.story-active .section-head{margin-bottom:26px}.story-active .gallery-grid{width:100%}.story-active .photo{cursor:pointer;transition:transform .3s,box-shadow .3s}.story-active .photo:hover,.story-active .photo.chosen{transform:translateY(-7px) rotate(0deg);box-shadow:0 20px 50px #0005}.story-active .photo.chosen{outline:3px solid var(--accent)}.story-active .star-sky{width:100%}.story-active .finale{padding-top:140px}@keyframes chapterIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:640px){main>.scene.story-active.section{padding-top:110px;padding-bottom:90px}.story-active .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.story-active .wish-card{min-height:145px;padding:15px 8px}.story-active .wish-card h3{font-size:23px}.story-active .card-icon{font-size:28px;margin-bottom:5px}.story-active .card-category,.story-active .card-cta{font-size:9px}.story-active .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.story-active .photo figcaption{font-size:18px}.story-active .photo-placeholder{font-size:40px}.chapter-badge{bottom:12px;left:12px}.story-back{bottom:10px;right:12px}.story-active .star-sky{height:220px}.story-next{margin-top:24px}}
-@media(prefers-reduced-motion:reduce){main>.scene.story-active{animation:none!important}}
+html {
+  scroll-behavior: auto;
+}
+body {
+  overflow-x: hidden;
+}
+main > .scene {
+  display: none !important;
+  min-height: 100svh;
+}
+main > .scene.story-active {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: chapterIn 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+main > .scene.hero.story-active {
+  display: grid !important;
+}
+main > .scene.section-intro.story-active {
+  display: flex !important;
+}
+main > .scene .section-head {
+  flex-shrink: 0;
+}
+main > .scene.story-active.section {
+  padding-top: 125px;
+  padding-bottom: 85px;
+}
+main > .scene.story-active.section-intro {
+  padding-top: 130px;
+  padding-bottom: 90px;
+}
+main > .scene.story-active #cardGrid {
+  width: 100%;
+}
+.story-progress {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  background: #ffffff16;
+}
+.story-progress > div {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.6s ease;
+}
+.chapter-badge {
+  position: fixed;
+  z-index: 29;
+  bottom: 20px;
+  left: 22px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.story-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  background: var(--surface);
+  padding: 15px 24px;
+  border-radius: 60px;
+  min-width: 200px;
+  margin: 38px auto 10px;
+  transition:
+    transform 0.3s,
+    background 0.3s,
+    opacity 0.3s;
+}
+.story-next:hover:not(:disabled) {
+  transform: translateY(-4px);
+  background: var(--accent);
+  color: var(--bg);
+}
+.story-next:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.story-prompt {
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 18px auto 0;
+  max-width: 360px;
+  text-align: center;
+}
+.story-back {
+  position: fixed;
+  z-index: 29;
+  bottom: 17px;
+  right: 22px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 9px 15px;
+  font-size: 11px;
+}
+.story-back[hidden] {
+  display: none !important;
+}
+.story-active .card-grid {
+  max-width: 1050px;
+}
+.story-active .wish-card {
+  min-height: 200px;
+}
+.story-active .section-head {
+  margin-bottom: 26px;
+}
+.story-active .gallery-grid {
+  width: 100%;
+}
+.story-active .photo {
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.story-active .photo:hover,
+.story-active .photo.chosen {
+  transform: translateY(-7px) rotate(0deg);
+  box-shadow: 0 20px 50px #0005;
+}
+.story-active .photo.chosen {
+  outline: 3px solid var(--accent);
+}
+.story-active .star-sky {
+  width: 100%;
+}
+.story-active .finale {
+  padding-top: 140px;
+}
+@keyframes chapterIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (max-width: 640px) {
+  main > .scene.story-active.section {
+    padding-top: 110px;
+    padding-bottom: 90px;
+  }
+  .story-active .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .story-active .wish-card {
+    min-height: 145px;
+    padding: 15px 8px;
+  }
+  .story-active .wish-card h3 {
+    font-size: 23px;
+  }
+  .story-active .card-icon {
+    font-size: 28px;
+    margin-bottom: 5px;
+  }
+  .story-active .card-category,
+  .story-active .card-cta {
+    font-size: 9px;
+  }
+  .story-active .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .story-active .photo figcaption {
+    font-size: 18px;
+  }
+  .story-active .photo-placeholder {
+    font-size: 40px;
+  }
+  .chapter-badge {
+    bottom: 12px;
+    left: 12px;
+  }
+  .story-back {
+    bottom: 10px;
+    right: 12px;
+  }
+  .story-active .star-sky {
+    height: 220px;
+  }
+  .story-next {
+    margin-top: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main > .scene.story-active {
+    animation: none !important;
+  }
+}
