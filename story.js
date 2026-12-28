@@ -60,17 +60,24 @@
     if (p) p.textContent = '✦ Beautiful. Your next chapter is ready.';
     refresh();
   }
-  function refresh() {
-    const id = chapters[current];
-    $('progressFill').style.width = `${((current + 1) / chapters.length) * 100}%`;
-    $('chapterBadge').textContent =
-      `${String(current + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')} · ${id === 'home' ? 'A little surprise' : id === 'welcome' ? 'A celebration' : id}`;
-    back.hidden = current === 0;
-    for (const [key, btn] of nextButtons) {
-      btn.disabled = !completed.has(key);
-      btn.setAttribute('aria-disabled', String(btn.disabled));
-    }
+function refresh() {
+  // Update progress internally
+  $('progressFill').style.width =
+    `${((current + 1) / chapters.length) * 100}%`;
+
+  // Hide chapter numbers and labels
+  $('chapterBadge').textContent = '';
+  $('chapterBadge').style.display = 'none';
+
+  // Keep previous chapter navigation working
+  back.hidden = current === 0;
+
+  // Keep interactive chapter unlocking working
+  for (const [key, btn] of nextButtons) {
+    btn.disabled = !completed.has(key);
+    btn.setAttribute('aria-disabled', String(btn.disabled));
   }
+}
   let transitioning = false;
   function go(i) {
     if (i < 0 || i >= chapters.length || transitioning || i === current) return;
