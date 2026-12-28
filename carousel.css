@@ -1,25 +1,312 @@
 /* Immersive guided galleries: no grid of thumbnails required. */
-body[data-chapter=cards] #cardGrid,body[data-chapter=gallery] #galleryGrid{display:none!important}
-body[data-chapter=cards] #cardFilters{display:none!important}
-.gallery-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;width:min(90vw,440px);min-height:215px;margin:10px auto;border:1px solid var(--accent);border-radius:22px;background:linear-gradient(145deg,var(--surface),var(--bg));color:var(--ink);box-shadow:0 24px 65px #0003;transition:transform .35s,box-shadow .35s;animation:letterUnfold .8s both}
-.gallery-launch:hover{transform:translateY(-7px);box-shadow:0 30px 80px #0005}.gallery-launch .launch-icon{font-size:70px;color:var(--accent)}.gallery-launch strong{font:500 32px 'Cormorant Garamond',Georgia,serif}.gallery-launch small{color:var(--muted);letter-spacing:.08em}
-#galleryCarousel{width:min(96vw,660px);max-height:min(94dvh,850px);padding:0;border:1px solid var(--accent);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 30px 120px #000a;overflow:auto}#galleryCarousel::backdrop{background:#080d1be8;backdrop-filter:blur(13px)}
-.carousel-shell{padding:35px clamp(18px,5vw,50px);text-align:center;position:relative}.carousel-top{font-size:11px;letter-spacing:.25em;color:var(--accent);margin-bottom:15px}.carousel-close{position:absolute;top:10px;right:18px;border:0;background:transparent;color:var(--ink);font-size:30px}.carousel-art{min-height:140px;display:grid;place-items:center;perspective:900px}.carousel-card{width:min(100%,410px);min-height:280px;border:1px solid var(--accent);border-radius:15px;background:linear-gradient(140deg,var(--surface),var(--bg));padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 22px 60px #0003}.carousel-card .big-icon{font-size:60px;color:var(--accent);margin-bottom:16px}.carousel-card h3{font:500 clamp(34px,6vw,52px)/1 'Cormorant Garamond',Georgia,serif;margin:8px 0 20px}.carousel-card p{font-size:15px;line-height:1.85;color:var(--muted);margin:0}.carousel-photo{max-width:100%;width:auto;max-height:48dvh;object-fit:contain;border:12px solid #fff6ea;box-shadow:0 15px 55px #0005}.carousel-placeholder{width:min(100%,340px);height:250px;background:linear-gradient(140deg,#d8b7aa,#f5e4d4,#b79c8c);display:grid;place-items:center;font-size:90px;color:#fff8ed;border:12px solid #fff6ea}.carousel-caption{font:500 clamp(25px,4vw,35px)/1.25 'Cormorant Garamond',Georgia,serif;margin:20px auto 10px;max-width:500px}.carousel-controls{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:20px}.carousel-controls button{border:1px solid var(--accent);border-radius:50px;padding:12px 20px;background:transparent;color:var(--ink)}.carousel-controls button:hover{background:var(--accent);color:var(--bg)}.carousel-count{color:var(--muted);font-size:12px;min-width:70px}.carousel-hint{font-size:11px;color:var(--muted);margin:15px 0 0}.carousel-enter{animation:carouselFlip .55s cubic-bezier(.2,.8,.2,1) both}@keyframes carouselFlip{from{opacity:0;transform:perspective(1000px) rotateY(-20deg) translateX(25px) scale(.94)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.carousel-enter,.gallery-launch{animation:none!important}}
+body[data-chapter='cards'] #cardGrid,
+body[data-chapter='gallery'] #galleryGrid {
+  display: none !important;
+}
+body[data-chapter='cards'] #cardFilters {
+  display: none !important;
+}
+.gallery-launch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: min(90vw, 440px);
+  min-height: 215px;
+  margin: 10px auto;
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  background: linear-gradient(145deg, var(--surface), var(--bg));
+  color: var(--ink);
+  box-shadow: 0 24px 65px #0003;
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+  animation: letterUnfold 0.8s both;
+}
+.gallery-launch:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 30px 80px #0005;
+}
+.gallery-launch .launch-icon {
+  font-size: 70px;
+  color: var(--accent);
+}
+.gallery-launch strong {
+  font:
+    500 32px 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.gallery-launch small {
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+#galleryCarousel {
+  width: min(96vw, 660px);
+  max-height: min(94dvh, 850px);
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 120px #000a;
+  overflow: auto;
+}
+#galleryCarousel::backdrop {
+  background: #080d1be8;
+  backdrop-filter: blur(13px);
+}
+.carousel-shell {
+  padding: 35px clamp(18px, 5vw, 50px);
+  text-align: center;
+  position: relative;
+}
+.carousel-top {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+.carousel-close {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 30px;
+}
+.carousel-art {
+  min-height: 140px;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.carousel-card {
+  width: min(100%, 410px);
+  min-height: 280px;
+  border: 1px solid var(--accent);
+  border-radius: 15px;
+  background: linear-gradient(140deg, var(--surface), var(--bg));
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 22px 60px #0003;
+}
+.carousel-card .big-icon {
+  font-size: 60px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.carousel-card h3 {
+  font:
+    500 clamp(34px, 6vw, 52px)/1 'Cormorant Garamond',
+    Georgia,
+    serif;
+  margin: 8px 0 20px;
+}
+.carousel-card p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0;
+}
+.carousel-photo {
+  max-width: 100%;
+  width: auto;
+  max-height: 48dvh;
+  object-fit: contain;
+  border: 12px solid #fff6ea;
+  box-shadow: 0 15px 55px #0005;
+}
+.carousel-placeholder {
+  width: min(100%, 340px);
+  height: 250px;
+  background: linear-gradient(140deg, #d8b7aa, #f5e4d4, #b79c8c);
+  display: grid;
+  place-items: center;
+  font-size: 90px;
+  color: #fff8ed;
+  border: 12px solid #fff6ea;
+}
+.carousel-caption {
+  font:
+    500 clamp(25px, 4vw, 35px)/1.25 'Cormorant Garamond',
+    Georgia,
+    serif;
+  margin: 20px auto 10px;
+  max-width: 500px;
+}
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+.carousel-controls button {
+  border: 1px solid var(--accent);
+  border-radius: 50px;
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--ink);
+}
+.carousel-controls button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.carousel-count {
+  color: var(--muted);
+  font-size: 12px;
+  min-width: 70px;
+}
+.carousel-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 15px 0 0;
+}
+.carousel-enter {
+  animation: carouselFlip 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes carouselFlip {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-20deg) translateX(25px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-enter,
+  .gallery-launch {
+    animation: none !important;
+  }
+}
 /* Heirloom stationery and photo-album page-turn treatments */
-#galleryCarousel{background:linear-gradient(120deg,var(--surface),var(--bg));}
-.carousel-art{perspective:1300px;isolation:isolate}
-.paper-page{width:min(100%,440px);transform-origin:left center;position:relative;filter:drop-shadow(10px 18px 20px #0004)}
-.paper-page:before{content:'';position:absolute;left:-8px;top:7px;bottom:7px;width:10px;border-radius:8px 0 0 8px;background:repeating-linear-gradient(90deg,#b28b62 0 2px,#eed5ac 2px 4px);z-index:2}
-.paper-page .carousel-card{position:relative;min-height:330px;width:100%;border:2px solid var(--accent);border-radius:4px 13px 13px 4px;background:linear-gradient(115deg,#fdf5e9,#f8e9d9 52%,#ead3ba);color:#49392f;box-shadow:inset 0 0 0 9px #fff8ed,inset 0 0 0 10px #c8a87d,10px 12px 35px #0003}
-.paper-page .carousel-card .big-icon,.paper-page .carousel-card .carousel-top{color:#ad8058}.paper-page .carousel-card p{color:#6e584d}
-.paper-page .carousel-card:after{content:'❦';position:absolute;bottom:17px;color:#bd9874;font-size:23px}
-.album-page{position:relative;transform-origin:20% 50%;filter:drop-shadow(15px 22px 22px #0005)}
-.album-page:before{content:'';position:absolute;inset:-12px;background:linear-gradient(135deg,#866452,#5b3f3d);border-radius:5px;transform:rotate(-3deg);z-index:-1;box-shadow:0 15px 45px #0005}
-.album-page .carousel-photo,.album-page .carousel-placeholder{border:14px solid #fffaf0;border-bottom-width:22px;box-shadow:0 12px 28px #0004}
-body[data-theme=rose] .paper-page .carousel-card{background:linear-gradient(115deg,#fff4ef,#f7e0e3,#eec7d2)}
-body[data-theme=ivory] .paper-page .carousel-card{background:linear-gradient(115deg,#fffaf1,#f2e3cd,#ead4ad)}
-body[data-theme=aurora] .paper-page .carousel-card{background:linear-gradient(115deg,#f0fff8,#dcf1e8,#c7ddd9)}
-.paper-page.carousel-enter{animation:pageTurn .7s cubic-bezier(.16,.8,.2,1) both}.album-page.carousel-enter{animation:albumSlide .75s cubic-bezier(.16,.8,.2,1) both}
-@keyframes pageTurn{0%{opacity:.15;transform:rotateY(-88deg) translateX(-20px)}65%{opacity:1;transform:rotateY(8deg)}100%{opacity:1;transform:rotateY(0)}}
-@keyframes albumSlide{0%{opacity:0;transform:translateX(90px) rotate(10deg) scale(.82)}70%{opacity:1;transform:translateX(-8px) rotate(-2deg) scale(1.015)}100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.paper-page.carousel-enter,.album-page.carousel-enter{animation:none!important}}
+#galleryCarousel {
+  background: linear-gradient(120deg, var(--surface), var(--bg));
+}
+.carousel-art {
+  perspective: 1300px;
+  isolation: isolate;
+}
+.paper-page {
+  width: min(100%, 440px);
+  transform-origin: left center;
+  position: relative;
+  filter: drop-shadow(10px 18px 20px #0004);
+}
+.paper-page:before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 7px;
+  bottom: 7px;
+  width: 10px;
+  border-radius: 8px 0 0 8px;
+  background: repeating-linear-gradient(90deg, #b28b62 0 2px, #eed5ac 2px 4px);
+  z-index: 2;
+}
+.paper-page .carousel-card {
+  position: relative;
+  min-height: 330px;
+  width: 100%;
+  border: 2px solid var(--accent);
+  border-radius: 4px 13px 13px 4px;
+  background: linear-gradient(115deg, #fdf5e9, #f8e9d9 52%, #ead3ba);
+  color: #49392f;
+  box-shadow:
+    inset 0 0 0 9px #fff8ed,
+    inset 0 0 0 10px #c8a87d,
+    10px 12px 35px #0003;
+}
+.paper-page .carousel-card .big-icon,
+.paper-page .carousel-card .carousel-top {
+  color: #ad8058;
+}
+.paper-page .carousel-card p {
+  color: #6e584d;
+}
+.paper-page .carousel-card:after {
+  content: '❦';
+  position: absolute;
+  bottom: 17px;
+  color: #bd9874;
+  font-size: 23px;
+}
+.album-page {
+  position: relative;
+  transform-origin: 20% 50%;
+  filter: drop-shadow(15px 22px 22px #0005);
+}
+.album-page:before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: linear-gradient(135deg, #866452, #5b3f3d);
+  border-radius: 5px;
+  transform: rotate(-3deg);
+  z-index: -1;
+  box-shadow: 0 15px 45px #0005;
+}
+.album-page .carousel-photo,
+.album-page .carousel-placeholder {
+  border: 14px solid #fffaf0;
+  border-bottom-width: 22px;
+  box-shadow: 0 12px 28px #0004;
+}
+body[data-theme='rose'] .paper-page .carousel-card {
+  background: linear-gradient(115deg, #fff4ef, #f7e0e3, #eec7d2);
+}
+body[data-theme='ivory'] .paper-page .carousel-card {
+  background: linear-gradient(115deg, #fffaf1, #f2e3cd, #ead4ad);
+}
+body[data-theme='aurora'] .paper-page .carousel-card {
+  background: linear-gradient(115deg, #f0fff8, #dcf1e8, #c7ddd9);
+}
+.paper-page.carousel-enter {
+  animation: pageTurn 0.7s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+}
+.album-page.carousel-enter {
+  animation: albumSlide 0.75s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+}
+@keyframes pageTurn {
+  0% {
+    opacity: 0.15;
+    transform: rotateY(-88deg) translateX(-20px);
+  }
+  65% {
+    opacity: 1;
+    transform: rotateY(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+}
+@keyframes albumSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(90px) rotate(10deg) scale(0.82);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-8px) rotate(-2deg) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-page.carousel-enter,
+  .album-page.carousel-enter {
+    animation: none !important;
+  }
+}
